@@ -1,0 +1,6 @@
+{
+  "name": "Encantos de Oyá",
+  "description": "E-commerce luxuoso de produtos afro-brasileiros, artigos de Umbanda, Candomblé, moda afro e itens espirituais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

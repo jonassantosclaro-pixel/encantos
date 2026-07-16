@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-beige: #F8F1E9;
+  --color-brand-gold: #D4AF37;
+  --color-brand-gold-light: #E8C670;
+  --color-brand-red: #8B1E1E;
+  --color-brand-red-deep: #6B1212;
+  --color-brand-brown: #5C4033;
+  --color-brand-dark: #1A1A1A;
+  
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom styled scrollbars for luxury theme */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F1E9;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B1E1E;
+}
+
+/* Base body style for Editorial Aesthetic */
+body {
+  background-color: #F8F1E9;
+  color: #1A1A1A;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial Aesthetic Components */
+.editorial-frame {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0.75rem;
+  background-color: #F8F1E9;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px -2px rgba(92, 64, 51, 0.05);
+}
+
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 24px -6px rgba(92, 64, 51, 0.04);
+}
+
+.editorial-card:hover {
+  border-color: #D4AF37;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -10px rgba(139, 30, 30, 0.08), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.editorial-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.editorial-label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* Luxury Premium Utilities */
+.text-luxury-gold {
+  background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+.card-luxury {
+  background: linear-gradient(180deg, #ffffff 0%, #FDFBF7 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px -15px rgba(92, 64, 51, 0.06), 0 1px 3px rgba(212, 175, 55, 0.05);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.card-luxury:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 20px 40px -15px rgba(139, 30, 30, 0.12), 0 0 25px rgba(212, 175, 55, 0.22);
+}
+
+/* Custom oval mask from Editorial HTML layout */
+.editorial-oval-container {
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0.75rem;
+  border-radius: 120px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.08);
+}
+
+.editorial-oval-inner {
+  border-radius: 110px;
+  overflow: hidden;
+}
+
+/* Custom fine dividers */
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6) 50%, transparent);
+}
+
+.editorial-divider-solid {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.3) 50%, rgba(212, 175, 55, 0.05));
+}
+
+/* Interactive elements & Modern Buttons */
+.btn-editorial {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid #D4AF37;
+  color: #1A1A1A;
+  background: transparent;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-editorial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #8B1E1E;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-editorial:hover {
+  border-color: #8B1E1E;
+  color: #F8F1E9;
+  box-shadow: 0 8px 20px -6px rgba(139, 30, 30, 0.3), 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+.btn-editorial:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-editorial-primary {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid #8B1E1E;
+  color: #F8F1E9;
+  background-color: #8B1E1E;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 6px 18px -4px rgba(139, 30, 30, 0.35);
+}
+
+.btn-editorial-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1A1A1A;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-editorial-primary:hover {
+  border-color: #1A1A1A;
+  box-shadow: 0 8px 24px -4px rgba(26, 26, 26, 0.35), 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.btn-editorial-primary:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Ultra luxurious CTA button with shimmering gold border */
+.btn-luxury-shimmer {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  padding: 0.95rem 2.2rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1A1A1A 0%, #331A1A 100%);
+  border: 1px solid #D4AF37;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(212, 175, 55, 0.2);
+}
+
+.btn-luxury-shimmer:hover {
+  transform: translateY(-2px);
+  color: #D4AF37;
+  border-color: #FCF6BA;
+  box-shadow: 0 12px 28px rgba(139, 30, 30, 0.25), 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-luxury-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.15) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  opacity: 0;
+}
+
+.btn-luxury-shimmer:hover::after {
+  left: 125%;
+  opacity: 1;
+  transition: all 0.75s ease-in-out;
+}
+
