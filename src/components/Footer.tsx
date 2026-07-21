@@ -1,6 +1,7 @@
 import React from "react";
 import { Phone, Mail, MapPin, Instagram, Facebook, Shield } from "lucide-react";
 import { StoreSettings } from "../types";
+import PaymentAndSecurityBadges from "./PaymentAndSecurityBadges";
 
 interface FooterProps {
   onNavigate: (page: string) => void;
@@ -141,6 +142,14 @@ export default function Footer({ onNavigate, settings }: FooterProps) {
 
         </div>
 
+      </div>
+
+      {/* Payment Methods and Security Badges Section */}
+      <div className="mt-8">
+        <PaymentAndSecurityBadges />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Footer Bottom */}
         <div className="border-t border-brand-gold/15 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-beige/50">
           <p className="font-light">© {currentYear} Encantos de Oyá. Todos os direitos reservados.</p>
