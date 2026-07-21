@@ -9,6 +9,7 @@ interface HeroProps {
 export interface BannerSlide {
   id: number;
   image: string;
+  fallbackImage: string;
   category: string;
   title: string;
   highlightText: string;
@@ -20,7 +21,8 @@ export interface BannerSlide {
 export const HERO_BANNERS: BannerSlide[] = [
   {
     id: 1,
-    image: "/imagens/banner1.jpg",
+    image: "https://iili.io/CNqy8BI.jpg",
+    fallbackImage: "/imagens/banner1.jpg",
     category: "Moda Afro & Ritual Luxo",
     title: "Trajes de Baiana",
     highlightText: "Rendas & Rechilieu",
@@ -30,7 +32,8 @@ export const HERO_BANNERS: BannerSlide[] = [
   },
   {
     id: 2,
-    image: "/imagens/banner2.jpg",
+    image: "https://iili.io/CNqyeXp.jpg",
+    fallbackImage: "/imagens/banner2.jpg",
     category: "Linha Masculina de Axé",
     title: "Conjuntos de Ração",
     highlightText: "Linho & Filá Tradicional",
@@ -40,7 +43,8 @@ export const HERO_BANNERS: BannerSlide[] = [
   },
   {
     id: 3,
-    image: "/imagens/banner3.jpg",
+    image: "https://iili.io/CNqyS1t.jpg",
+    fallbackImage: "/imagens/banner3.jpg",
     category: "Vestuário de Orixá & Rituais",
     title: "Saias de Iemanjá",
     highlightText: "Estampas Ilustradas Sagradas",
@@ -50,7 +54,8 @@ export const HERO_BANNERS: BannerSlide[] = [
   },
   {
     id: 4,
-    image: "/imagens/banner4.jpg",
+    image: "https://iili.io/CNqykLN.jpg",
+    fallbackImage: "/imagens/banner4.jpg",
     category: "Entidades & Boiadeiros",
     title: "Kits Boiadeiro",
     highlightText: "Paramentos Xetruá & Chapéu",
@@ -60,7 +65,8 @@ export const HERO_BANNERS: BannerSlide[] = [
   },
   {
     id: 5,
-    image: "/imagens/banner5.jpg",
+    image: "https://iili.io/CNqyUrX.jpg",
+    fallbackImage: "/imagens/banner5.jpg",
     category: "Linha Infantil & Erês",
     title: "Vestidos Infantis",
     highlightText: "Delicadeza & Renda para Erês",
@@ -230,6 +236,9 @@ export default function Hero({ onExplore, onNavigate }: HeroProps) {
                       alt={banner.title}
                       className="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105"
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.src = banner.fallbackImage;
+                      }}
                     />
 
                     {/* Gradient Overlay for contrast */}
